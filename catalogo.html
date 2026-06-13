@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMatch Pro — Videoteca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="filmstrip" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="img/logo.png" alt="Logotipo do CineMatch Pro" class="brand-logo" />
+        <div>
+          <p class="brand-title">Cine<span>Match</span> Pro</p>
+          <p class="brand-tagline">Sua videoteca pessoal</p>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html">Cadastrar</a></li>
+          <li><a href="catalogo.html" aria-current="page">Videoteca</a></li>
+          <li><a href="https://www.imdb.com/chart/top/" target="_blank" rel="noopener">Sugestões</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <section class="page-heading">
+        <p class="eyebrow">Seu acervo</p>
+        <h1>Sua videoteca</h1>
+        <p>Acompanhe seu tempo de tela e revisite os filmes que você já cadastrou, com capas, sinopses e trailers.</p>
+      </section>
+
+      <section aria-label="Estatísticas da videoteca" class="stats-panel" id="stats-panel">
+        <div class="stat-card">
+          <p class="stat-label">Filmes cadastrados</p>
+          <p class="stat-value" id="stat-total">0</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Minutos assistidos</p>
+          <p class="stat-value" id="stat-minutos">0 <small>min</small></p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Tempo em horas</p>
+          <p class="stat-value" id="stat-horas">0 <small>h</small></p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Nota média</p>
+          <p class="stat-value" id="stat-media">0</p>
+        </div>
+      </section>
+
+      <section aria-label="Catálogo de filmes">
+        <div class="catalog-toolbar">
+          <h2>Filmes na sua coleção</h2>
+          <a href="index.html" class="btn btn-secondary">+ Adicionar filme</a>
+        </div>
+
+        <div class="movie-grid" id="movie-grid">
+          <!-- Os cards .card serão injetados aqui via JavaScript (display.js) -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>CineMatch Pro</strong> — Projeto acadêmico UNISENAI</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/display.js"></script>
+</body>
+</html>

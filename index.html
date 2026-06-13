@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMatch Pro — Cadastrar Filme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="filmstrip" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="img/logo.png" alt="Logotipo do CineMatch Pro" class="brand-logo" />
+        <div>
+          <p class="brand-title">Cine<span>Match</span> Pro</p>
+          <p class="brand-tagline">Sua videoteca pessoal</p>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Cadastrar</a></li>
+          <li><a href="catalogo.html">Videoteca</a></li>
+          <li><a href="https://www.imdb.com/chart/top/" target="_blank" rel="noopener">Sugestões</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <section class="page-heading">
+        <p class="eyebrow">Acervo pessoal</p>
+        <h1>Cadastre um novo filme</h1>
+        <p>Adicione a capa, o trailer e os detalhes da obra. Os dados ficam salvos no seu navegador e aparecem automaticamente na sua videoteca.</p>
+      </section>
+
+      <div class="layout-split">
+
+        <article class="surface form-section">
+          <h2>Ficha do filme</h2>
+
+          <form id="form-cadastro" novalidate>
+            <div class="form-grid">
+
+              <div class="field field-full">
+                <label for="titulo">Título do filme</label>
+                <input type="text" id="titulo" name="titulo" placeholder="Ex: De Volta para o Futuro" required />
+              </div>
+
+              <div class="field">
+                <label for="genero">Gênero</label>
+                <select id="genero" name="genero" required>
+                  <option value="" disabled selected>Selecione</option>
+                  <option value="Ação">Ação</option>
+                  <option value="Aventura">Aventura</option>
+                  <option value="Comédia">Comédia</option>
+                  <option value="Drama">Drama</option>
+                  <option value="Ficção Científica">Ficção Científica</option>
+                  <option value="Terror">Terror</option>
+                  <option value="Animação">Animação</option>
+                  <option value="Documentário">Documentário</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="ano">Ano de lançamento</label>
+                <input type="number" id="ano" name="ano" placeholder="Ex: 1985" min="1888" max="2099" required />
+              </div>
+
+              <div class="field">
+                <label for="duracao">Duração (minutos)</label>
+                <input type="number" id="duracao" name="duracao" placeholder="Ex: 116" min="1" required />
+              </div>
+
+              <div class="field">
+                <label for="nota">Sua nota (0 a 10)</label>
+                <input type="number" id="nota" name="nota" placeholder="Ex: 9.5" min="0" max="10" step="0.1" required />
+              </div>
+
+              <div class="field field-full">
+                <label for="capa">URL da capa (poster)</label>
+                <input type="url" id="capa" name="capa" placeholder="https://exemplo.com/poster.jpg" required />
+                <p class="field-hint">Cole o endereço de uma imagem da internet para a capa do filme.</p>
+              </div>
+
+              <div class="field field-full">
+                <label for="trailer">ID do trailer (YouTube)</label>
+                <input type="text" id="trailer" name="trailer" placeholder="Ex: TTPgQrAdpsk" required />
+                <p class="field-hint">Use apenas o código que vem depois de "v=" no link do YouTube. Ele será usado para gerar o player do trailer.</p>
+              </div>
+
+              <div class="field field-full">
+                <label for="sinopse">Sinopse</label>
+                <textarea id="sinopse" name="sinopse" placeholder="Escreva um breve resumo do filme..." required></textarea>
+              </div>
+
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Salvar na videoteca</button>
+              <a href="catalogo.html" class="btn btn-secondary">Ver videoteca</a>
+            </div>
+
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <aside class="surface aside-panel">
+          <h2>Como funciona</h2>
+          <ol>
+            <li>Preencha os campos com as informações do filme.</li>
+            <li>O título, gênero, ano, duração, nota, capa, trailer e sinopse são salvos como um objeto.</li>
+            <li>Tudo é armazenado no <code>localStorage</code> do navegador.</li>
+            <li>Acesse a <a href="catalogo.html">Videoteca</a> para ver o filme aparecer automaticamente como um card.</li>
+          </ol>
+
+          <div class="preview-card">
+            <h2>Dica de capa</h2>
+            <img src="img/placeholder-poster.jpg" alt="Exemplo de capa de filme em formato retrato" class="preview-poster" />
+            <p class="field-hint">Prefira imagens em formato retrato (proporção 2:3) para manter o catálogo organizado.</p>
+          </div>
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>CineMatch Pro</strong> — Projeto acadêmico UNISENAI</p>
+      <p>DEWFE · Reposição de Aula · 13/06/2026</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
